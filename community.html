@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Community — REED.</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header" id="header"></header>
+
+<main class="container" style="max-width:880px;">
+  <h1 class="page-title">COMMUNITY</h1>
+
+  <div class="composer">
+    <div class="avatar" style="background:linear-gradient(160deg,#5b6472,#2a2f3a 70%);"></div>
+    <textarea id="postInput" placeholder="Share a recommendation or ask the community something..."></textarea>
+    <button class="btn btn-gold" id="postBtn" style="align-self:flex-start;">POST</button>
+  </div>
+
+  <div id="posts"></div>
+  <div class="pagination" id="pagePagination"></div>
+</main>
+
+<footer class="site-footer" id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderChrome("community.html");
+
+  const seedPosts = [
+    { user: "User 1", text: "Does anyone have a recommendation for a manga similar to WATF?", manga: "watf" },
+    { user: "User 2", text: "This manga is PEAK!", manga: "tged" },
+    { user: "User 2221", text: "Cool story but the update schedule is slow...", manga: "nm" },
+    { user: "User 22111", text: "Check out this one, criminally underrated.", manga: "skn" }
+  ];
+
+  function postHTML(p, idx){
+    const m = getManga(p.manga);
+    return `
+    <article class="post" data-idx="${idx}">
+      <div class="post-head">
+        <div class="avatar" style="background:${m ? m.gradient : 'linear-gradient(160deg,#3a3f4e,#101319)'}"></div>
+        <span class="post-user">${p.user}</span>
+      </div>
+      <p class="post-text">${p.text}</p>
+      ${m ? `<a href="manga-detail.html?id=${m.id}" class="post-media" style="display:flex; align-items:flex-end; background:${m.gradient};">
+        <span class="cover-mark" style="font-size:22px; padding:16px;">${m.title}</span>
+      </a>` : ""}
+      <div class="post-actions">
+        <button class="likeBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11H3V10h4Zm4 11h7a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-4l1-5a2 2 0 0 0-2-2L8 10"/></svg>
+          <span class="likeCount">0</span>
+        </button>
+        <button type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/></svg>
+          Comment
+        </button>
+        <span class="spacer"></span>
+        <button class="saveBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
+        </button>
+      </div>
+    </article>`;
+  }
+
+  const postsEl = document.getElementById("posts");
+  postsEl.innerHTML = seedPosts.map(postHTML).join("");
+  buildPagination("pagePagination", 1, 12);
+
+  postsEl.addEventListener("click", e => {
+    const likeBtn = e.target.closest(".likeBtn");
+    if(likeBtn){
+      const span = likeBtn.querySelector(".likeCount");
+      const liked = likeBtn.classList.toggle("bookmarked");
+      span.textContent = liked ? (parseInt(span.textContent)+1) : (parseInt(span.textContent)-1);
+      return;
+    }
+    const saveBtn = e.target.closest(".saveBtn");
+    if(saveBtn){
+      saveBtn.classList.toggle("bookmarked");
+    }
+  });
+
+  document.getElementById("postBtn").addEventListener("click", () => {
+    const val = document.getElementById("postInput").value.trim();
+    if(!val) return;
+    const user = REED.getUser();
+    const html = postHTML({ user: user ? user.name : "You", text: val, manga: null }, seedPosts.length);
+    postsEl.insertAdjacentHTML("afterbegin", html);
+    document.getElementById("postInput").value = "";
+    showToast("Posted to the community");
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Popular — REED.</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header" id="header"></header>
+
+<main class="container">
+  <h1 class="page-title">POPULAR</h1>
+  <div class="manga-grid" id="mangaGrid"></div>
+  <div class="pagination" id="pagePagination"></div>
+</main>
+
+<footer class="site-footer" id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderChrome("popular.html");
+  renderGrid("mangaGrid", MANGA, { ranked: true });
+  buildPagination("pagePagination", 1, 12);
+</script>
+</body>
+</html>

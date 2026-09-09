@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reader — REED.</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header" id="header"></header>
+
+<main class="container" style="max-width:900px;">
+  <div class="reader-topbar">
+    <a href="#" class="back" id="backLink">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+      BACK
+    </a>
+    <div class="reader-nav">
+      <button class="btn btn-gold" id="prevBtn">Previous</button>
+      <button class="btn btn-panel" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <div class="reader-title">
+    <h1 id="chapterHeading">CHAPTER 12</h1>
+    <p>READ AT REED.COM</p>
+  </div>
+
+  <div class="reader-strip" id="pageStrip"></div>
+
+  <div class="reader-topbar" style="margin-top:8px;">
+    <a href="#" class="back" id="backLink2">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+      BACK
+    </a>
+    <div class="reader-nav">
+      <button class="btn btn-gold" id="prevBtn2">Previous</button>
+      <button class="btn btn-panel" id="nextBtn2">Next</button>
+    </div>
+  </div>
+
+  <div class="reader-endcard">
+    <h3 style="color:var(--gold); margin-bottom:8px;">You've reached the end of this chapter</h3>
+    <p style="color:var(--text-dim); font-size:13px; margin-bottom:18px;">This is a prototype reader — chapter pages are placeholders standing in for artwork.</p>
+    <a class="btn btn-gold" id="continueBtn">CONTINUE TO NEXT CHAPTER</a>
+  </div>
+</main>
+
+<footer class="site-footer" id="footer" style="margin-top:50px;"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderChrome("manga-list.html");
+
+  const id = qparam("id") || "orv";
+  const ch = parseInt(qparam("ch") || "12", 10);
+  const m = getManga(id) || MANGA[0];
+
+  document.title = `${m.title} Ch.${ch} — REED.`;
+  document.getElementById("chapterHeading").textContent = `${m.title} CHAPTER ${ch}`;
+  document.getElementById("backLink").href = "manga-detail.html?id=" + m.id;
+  document.getElementById("backLink2").href = "manga-detail.html?id=" + m.id;
+
+  // build a placeholder page strip (stand-in artwork, tinted per-manga)
+  const strip = document.getElementById("pageStrip");
+  const shades = ["#2b2f3b","#20242e","#171a22","#20242e","#2b2f3b","#171a22"];
+  strip.innerHTML = shades.map((c,i) => `
+    <div class="reader-page" style="height:520px; background:linear-gradient(180deg, ${c}, #0c0f16); display:flex; align-items:center; justify-content:center;">
+      <span style="font-family:var(--font-head); font-weight:700; color:rgba(255,255,255,.18); font-size:13px; letter-spacing:.08em;">PAGE ${i+1}</span>
+    </div>`).join("");
+
+  function goChapter(delta){
+    const next = ch + delta;
+    if(next < 1){ showToast("You're on the first chapter"); return; }
+    if(next > 12){ showToast("No more chapters yet — check back soon"); return; }
+    window.location.href = `reader.html?id=${m.id}&ch=${next}`;
+  }
+  [document.getElementById("prevBtn"), document.getElementById("prevBtn2")].forEach(b => b.addEventListener("click", () => goChapter(-1)));
+  [document.getElementById("nextBtn"), document.getElementById("nextBtn2")].forEach(b => b.addEventListener("click", () => goChapter(1)));
+  document.getElementById("continueBtn").addEventListener("click", () => goChapter(1));
+</script>
+</body>
+</html>

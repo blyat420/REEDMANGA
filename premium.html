@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Premium — REED.</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header" id="header"></header>
+
+<main class="container">
+  <section class="premium-hero">
+    <h1>PREMIUM PLANS.<br />GET PREMIUM NOW AND ENJOY THE BENEFITS.</h1>
+    <div class="plans">
+      <div class="plan-card">
+        <h3>PREMIUM BASIC.</h3>
+        <ul>
+          <li>{{check}} AD-FREE</li>
+          <li>{{check}} CHAPTER EARLY ACCESS</li>
+          <li>{{check}} HD READER.</li>
+        </ul>
+        <button class="btn" id="subBasic">SUBSCRIBE</button>
+      </div>
+      <div class="plan-card featured">
+        <h3>REED PREMIUM +</h3>
+        <ul>
+          <li>{{check}} AD-FREE</li>
+          <li>{{check}} CHAPTER EARLY ACCESS</li>
+          <li>{{check}} HD READER.</li>
+          <li>{{check}} UNLIMITED BOOKMARK &amp; HISTORY</li>
+          <li>{{check}} OFFLINE MODE.</li>
+        </ul>
+        <button class="btn" id="subPlus">SUBSCRIBE</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderChrome("index.html");
+
+  const checkSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 13 4 4L19 7"/></svg>`;
+  document.querySelectorAll(".plan-card li").forEach(li => {
+    li.innerHTML = li.innerHTML.replace("{{check}}", checkSVG);
+  });
+
+  document.getElementById("subBasic").addEventListener("click", () => showToast("Redirecting to checkout for Premium Basic..."));
+  document.getElementById("subPlus").addEventListener("click", () => showToast("Redirecting to checkout for REED Premium +..."));
+</script>
+</body>
+</html>

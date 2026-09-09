@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bookmarks — REED.</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header" id="header"></header>
+
+<main class="container">
+  <h1 class="page-title">BOOKMARK</h1>
+  <div id="bookmarkArea"></div>
+  <div class="pagination" id="pagePagination"></div>
+</main>
+
+<footer class="site-footer" id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderChrome("index.html");
+
+  if(!REED.getUser()){
+    window.location.href = "login.html";
+  }
+
+  const ids = REED.getBookmarks();
+  const list = MANGA.filter(m => ids.includes(m.id));
+  const area = document.getElementById("bookmarkArea");
+
+  if(list.length){
+    area.innerHTML = `<div class="manga-grid cols-2" id="mangaGrid"></div>`;
+    renderGrid("mangaGrid", list);
+    buildPagination("pagePagination", 1, 1);
+  } else {
+    area.innerHTML = `<div class="empty-state">
+      <h3>No bookmarks yet</h3>
+      <p>Save a title from its manga page and it'll show up here.</p>
+      <p style="margin-top:18px;"><a class="btn btn-gold" href="manga-list.html">BROWSE MANGA</a></p>
+    </div>`;
+  }
+</script>
+</body>
+</html>

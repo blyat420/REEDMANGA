@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Profile — REED.</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header" id="header"></header>
+
+    <main class="container">
+      <div class="profile-shell">
+        <div class="profile-photo-col">
+          <div
+            class="profile-photo"
+            id="photoPreview"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-family: var(--font-head);
+              font-weight: 800;
+              font-size: 44px;
+              color: rgba(255, 255, 255, 0.5);
+            "
+          >
+            R
+          </div>
+          <input
+            type="file"
+            id="photoInput"
+            accept="image/png, image/jpeg"
+            hidden
+          />
+          <button class="btn btn-panel btn-block" id="changePhotoBtn">
+            CHANGE PROFILE PHOTO
+          </button>
+          <p class="profile-hint">PNG or JPG image max of 2MB</p>
+          <button class="btn btn-danger btn-block" id="deletePhotoBtn">
+            DELETE PROFILE PHOTO
+          </button>
+        </div>
+
+        <div>
+          <form id="profileForm">
+            <div class="field">
+              <label for="nickname">NICKNAME</label>
+              <input id="nickname" type="text" value="RizalJ" />
+            </div>
+            <div class="field">
+              <label for="email">EMAIL</label>
+              <input id="email" type="email" value="rizalzmlps1@gmail.com" />
+            </div>
+            <div class="field has-icon">
+              <label for="password">PASSWORD</label>
+              <input id="password" type="password" value="reed123456" />
+              <button
+                type="button"
+                class="toggle-eye"
+                id="togglePwd"
+                aria-label="Show password"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12Z"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="field">
+              <label for="bio">BIO</label>
+              <textarea id="bio" rows="6">
+an ordinary manga enthusiast.</textarea
+              >
+            </div>
+
+            <!-- Added a button wrapper to place Log Out next to Save Changes -->
+            <div style="display: flex; gap: 15px; margin-top: 10px">
+              <button type="submit" class="btn btn-gold">SAVE CHANGES</button>
+              <button
+                type="button"
+                class="btn btn-panel"
+                id="logoutBtn"
+                style="color: #ef4444; border: 1px solid #ef4444"
+              >
+                LOG OUT
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="profile-side-art"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="footer"></footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      renderChrome("index.html");
+
+      const user = REED.getUser();
+      if (!user) {
+        window.location.href = "login.html";
+      } else {
+        document.getElementById("nickname").value = user.name;
+        document.getElementById("photoPreview").textContent = user.name
+          .charAt(0)
+          .toUpperCase();
+      }
+
+      const togglePwd = document.getElementById("togglePwd");
+      const pwdInput = document.getElementById("password");
+      togglePwd.addEventListener("click", () => {
+        pwdInput.type = pwdInput.type === "password" ? "text" : "password";
+      });
+
+      document
+        .getElementById("changePhotoBtn")
+        .addEventListener("click", () =>
+          document.getElementById("photoInput").click(),
+        );
+      document.getElementById("photoInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        document.getElementById("photoPreview").style.backgroundImage =
+          `url(${url})`;
+        document.getElementById("photoPreview").style.backgroundSize = "cover";
+        document.getElementById("photoPreview").style.backgroundPosition =
+          "center";
+        document.getElementById("photoPreview").textContent = "";
+      });
+
+      document
+        .getElementById("deletePhotoBtn")
+        .addEventListener("click", () => {
+          const p = document.getElementById("photoPreview");
+          p.style.backgroundImage = "none";
+          p.textContent = (REED.getUser()?.name || "R").charAt(0).toUpperCase();
+          showToast("Profile photo removed");
+        });
+
+      document.getElementById("profileForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name =
+          document.getElementById("nickname").value.trim() || "RizalJ";
+        REED.login(name);
+        showToast("Changes saved");
+      });
+
+      // Log Out feature logic
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        // If your REED object in main.js has a logout function, call it.
+        // Otherwise, this clears the local prototype data as a fallback.
+        if (typeof REED.logout === "function") {
+          REED.logout();
+        } else {
+          localStorage.removeItem("reed_user");
+        }
+
+        // Redirect back to the login screen
+        window.location.href = "login.html";
+      });
+    </script>
+  </body>
+</html>

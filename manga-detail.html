@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Manga — REED.</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header" id="header"></header>
+
+<main class="container" style="padding-top:30px;">
+  <div class="two-col" id="detailWrap"></div>
+</main>
+
+<footer class="site-footer" id="footer" style="margin-top:60px;"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderChrome("manga-list.html");
+
+  const id = qparam("id") || "orv";
+  const m = getManga(id) || MANGA[0];
+  document.title = m.title + " — REED.";
+
+  document.getElementById("detailWrap").innerHTML = `
+    <section class="panel">
+      <div class="detail-card">
+        <div class="detail-cover" style="background:${m.gradient}; display:flex; align-items:flex-end;">
+          <span class="cover-mark" style="font-size:20px; padding:14px;">${m.title}</span>
+        </div>
+        <div class="detail-info">
+          <h2>${m.title}</h2>
+          <p class="label">Synopsis :</p>
+          <p class="synopsis-text">${m.synopsis}</p>
+
+          <div class="meta-grid">
+            <div class="item"><span class="label">Author :</span><b>${m.author}</b></div>
+            <div class="item"><span class="label">Artist :</span><b>${m.artist}</b></div>
+            <div class="item"><span class="label">Released on :</span><b>${m.released}</b></div>
+            <div class="item"><span class="label">Status :</span><b>${m.status}</b></div>
+          </div>
+
+          <p class="label">Genre :</p>
+          <div class="genre-row">
+            ${m.genres.map(g => `<a class="genre-tag link" href="genre.html?g=${encodeURIComponent(g)}">${g}</a>`).join("")}
+          </div>
+
+          <p class="label">Chapter list :</p>
+          <div class="rating-row">
+            <span class="stars">${starRow(m.rating)}</span><b>${m.rating}</b>
+          </div>
+
+          <div class="chapter-btns">
+            <div class="box"><div class="l">Latest</div><div class="v">CHAPTER ${m.latestChapter}</div></div>
+            <div class="box"><div class="l">Last read</div><div class="v">CHAPTER ${m.lastRead}</div></div>
+          </div>
+
+          <button class="btn btn-gold btn-block" id="bookmarkBtn"></button>
+
+          <div class="chapter-list">
+            <a class="chapter-row" href="reader.html?id=${m.id}&ch=12"><b>CHAPTER 12</b><span>2 hours ago</span></a>
+            <a class="chapter-row" href="reader.html?id=${m.id}&ch=11"><b>CHAPTER 11</b><span>1 week ago</span></a>
+            <a class="chapter-row" href="reader.html?id=${m.id}&ch=10"><b>CHAPTER 10</b><span>2 weeks ago</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <h2 class="section-title">THIS WEEK TRENDING</h2>
+      <ul class="trend-list" id="trending"></ul>
+    </aside>
+  `;
+
+  renderTrending("trending");
+
+  const bmBtn = document.getElementById("bookmarkBtn");
+  function paintBookmark(){
+    bmBtn.textContent = REED.isBookmarked(m.id) ? "BOOKMARKED ✓" : "BOOKMARK";
+  }
+  paintBookmark();
+  bmBtn.addEventListener("click", () => {
+    const now = REED.toggleBookmark(m.id);
+    paintBookmark();
+    showToast(now ? `${m.title} added to your bookmarks` : `${m.title} removed from bookmarks`);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Genre — REED.</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header" id="header"></header>
+
+<main class="container">
+  <h1 class="page-title" id="genreHeading">FANTASY</h1>
+  <div class="manga-grid cols-3" id="mangaGrid"></div>
+  <div class="pagination" id="pagePagination"></div>
+</main>
+
+<footer class="site-footer" id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  renderChrome("manga-list.html");
+  const g = (qparam("g") || "FANTASY").toUpperCase();
+  document.getElementById("genreHeading").textContent = g;
+  const filtered = MANGA.filter(m => m.genres.includes(g));
+  if(filtered.length){
+    renderGrid("mangaGrid", filtered);
+    buildPagination("pagePagination", 1, 12);
+  } else {
+    document.getElementById("mangaGrid").outerHTML =
+      `<div class="empty-state"><h3>No titles in ${g} yet</h3><p>Check back soon — new manga are added every week.</p></div>`;
+  }
+</script>
+</body>
+</html>

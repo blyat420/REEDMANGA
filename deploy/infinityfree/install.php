@@ -37,6 +37,94 @@ function env_value($v)
     return strpos($v, "'") === false ? "'".$v."'" : '"'.addcslashes($v, '"\\$').'"';
 }
 
+// 0. Unpack the upload bundle (upload.py --bundle sends a few zip parts instead of thousands of files,
+// because InfinityFree's FTP needs seconds per file). Runs in short steps that the browser chains with
+// a refresh, so no single request hits the host's time limit; each part is deleted once unpacked.
+$parts = is_file($envFile) ? [] : (glob($appDir.'/reed-bundle-*.zip') ?: []);
+natsort($parts);
+if ($parts) {
+    $part = reset($parts);
+    $from = isset($_GET['from']) ? max(0, (int) $_GET['from']) : 0;
+    $deadline = microtime(true) + 8;
+    $safe = function ($name) {
+        return $name !== '' && $name[0] !== '/' && strpos($name, '\\') === false && strpos($name, ':') === false
+            && ! in_array('..', explode('/', $name), true);
+    };
+    $problem = null;
+    $names = [];
+    try {
+        if (class_exists('ZipArchive')) {
+            $zip = new ZipArchive();
+            if ($zip->open($part) !== true) {
+                throw new RuntimeException('could not open '.basename($part));
+            }
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                $names[] = $zip->getNameIndex($i);
+            }
+        } elseif (class_exists('PharData')) {
+            $zip = new PharData($part);
+            foreach (new RecursiveIteratorIterator($zip, RecursiveIteratorIterator::SELF_FIRST) as $entry) {
+                $path = str_replace('\\', '/', $entry->getPathname());
+                $names[] = substr($path, strpos($path, '.zip/') + 5).($entry->isDir() ? '/' : '');
+            }
+            sort($names);
+        } else {
+            throw new RuntimeException('this host has neither ZipArchive nor PharData, so the bundle cannot be unpacked. Upload the files one by one with upload.py (without --bundle) instead.');
+        }
+        $total = count($names);
+        $i = $from;
+        while ($i < $total && microtime(true) < $deadline) {
+            $batch = [];
+            foreach (array_slice($names, $i, 200) as $name) {
+                if (! $safe($name)) {
+                    throw new RuntimeException('unsafe path in bundle: '.$name);
+                }
+                if (substr($name, -1) === '/') {
+                    @mkdir($appDir.'/'.$name, 0755, true);
+                } else {
+                    $batch[] = $name;
+                }
+            }
+            if ($batch && ! ($zip instanceof PharData ? $zip->extractTo($appDir, $batch, true) : $zip->extractTo($appDir, $batch))) {
+                throw new RuntimeException('extracting failed near '.$batch[0]);
+            }
+            $i += 200;
+        }
+        if ($zip instanceof ZipArchive) {
+            $zip->close();
+        }
+        $zip = null;
+        if ($i >= $total) {
+            if (! @unlink($part)) {
+                throw new RuntimeException('could not delete '.basename($part).' after unpacking it');
+            }
+            $next = '?from=0';
+            $done = $total;
+        } else {
+            $next = '?from='.$i;
+            $done = $i;
+        }
+    } catch (Throwable $e) {
+        $problem = $e->getMessage();
+    }
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('X-Robots-Tag: noindex, nofollow');
+    $self = h(basename(__FILE__));
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">';
+    if (! $problem) {
+        echo '<meta http-equiv="refresh" content="0;url='.$self.h($next).'">';
+    }
+    echo '<title>Unpacking REED</title><style>body{margin:0;padding:48px 16px;background:#0b0d12;color:#eef1f6;font:16px/1.6 system-ui,sans-serif}main{width:min(560px,100%);margin:0 auto}.logo{color:#f5c542;font:800 28px/1 system-ui,sans-serif}p{color:#a9b2c3}.alert{padding:14px 16px;border-left:4px solid #ff8a7a;background:#2a1715;color:#eef1f6}</style></head><body><main><p class="logo">REED.</p>';
+    if ($problem) {
+        echo '<h1>Unpacking stopped</h1><p class="alert">'.h($problem).'</p><p><a style="color:#f5c542" href="'.$self.'?from='.(int) $from.'">Try again</a></p>';
+    } else {
+        echo '<h1>Unpacking the files</h1><p>'.h(basename($part)).': '.(int) $done.' of '.(int) $total.' entries. '.(count($parts) - ($done >= $total ? 1 : 0)).' part(s) left. Keep this page open; it continues by itself.</p>';
+    }
+    echo '</main></body></html>';
+    exit;
+}
+
 // 1. Is the hosting ready?
 $checks = [];
 $checks[] = [PHP_VERSION_ID >= 80300, 'PHP '.PHP_VERSION,

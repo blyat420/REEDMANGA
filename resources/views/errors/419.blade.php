@@ -1,0 +1,1 @@
+@include('errors.layout', ['heading' => 'This form expired', 'message' => 'The page was open too long, so the form was blocked for your security. Go back, reload the page and try again.', 'icon' => 'clock'])

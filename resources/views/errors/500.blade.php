@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Something went wrong | REED.</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0f16;color:#eceef3;font-family:system-ui,sans-serif;padding:24px}main{max-width:460px;text-align:center}h1{font-size:1.5rem;margin:0 0 8px}p{color:#a7adbb;line-height:1.6}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:6px;background:#f2c33c;color:#1a1406;font-weight:600;text-decoration:none}b{color:#f2c33c;font-size:1.6rem}</style></head>
+<body><main><b>REED.</b><h1>Something went wrong on our side</h1><p>The page couldn't be loaded because of a server error. Nothing you did caused it. Try again in a moment.</p><a href="/">Go to the home page</a></main></body></html>

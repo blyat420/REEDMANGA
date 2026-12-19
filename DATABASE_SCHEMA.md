@@ -1,6 +1,6 @@
 # REED database schema
 
-Defined by the migrations in `database/migrations/`. The same migrations run on SQLite (local) and MySQL/MariaDB (production). They use only portable column types, but so far they have only been run on SQLite.
+Defined by the migrations in `database/migrations/`. The same migrations run on SQLite (local) and MySQL/MariaDB (production). They use only portable column types, and the test suite passes on both SQLite and MariaDB 10.11.
 
 ```
 users ─┬─< community_posts >─┬─< community_comments

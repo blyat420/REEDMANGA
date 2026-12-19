@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Never serve .htaccess or other dot-files (most servers refuse them already); keep .well-known/ for SSL checks.
+    RewriteRule (^|/)\.(?!well-known/) - [F]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

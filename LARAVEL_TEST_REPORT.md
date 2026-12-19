@@ -1,7 +1,7 @@
 # REED Laravel test report
 
 **Date:** 19 December 2026
-**Result:** 70 tests, 540 assertions, **all passing** on both PHP versions below.
+**Result:** 70 tests, 540 assertions, **all passing** on both PHP versions below, on SQLite and on MariaDB.
 
 | Runtime | Command | Result | Time |
 |---|---|---|---|
@@ -130,6 +130,5 @@ The page output of that failing search test also showed a Blade bug: the "no res
 These were checked by hand or in the browser instead (see QA_REPORT.md), or not at all:
 
 - JavaScript behaviour (carousel, reader keyboard navigation, bookmarks in `localStorage`, the batched uploader). Checked in Microsoft Edge with Playwright scripts, not in PHPUnit.
-- MySQL. The migrations and queries have only been run on SQLite. Run `php artisan test` once against a MySQL test database before production.
 - Real chapter artwork, because none exists in the project.
 - Email (password reset, verification), because the application sends no email.

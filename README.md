@@ -14,7 +14,7 @@ The original prototype is kept unchanged in `legacy/static-prototype/`. Old URLs
 |---|---|
 | Framework | Laravel 13.48 (PHP 8.3 or newer) |
 | Views | Blade templates, plain CSS (`public/css/reed.css`, `public/css/admin.css`) and plain JavaScript (`public/js/reed.js`, `public/js/admin.js`). No Node.js, Vite or front-end framework is needed. |
-| Database | SQLite for local development, MySQL 8 (or MariaDB 10.6+) for production. The migrations use only portable schema-builder types, but they have only been run on SQLite so far (no MySQL server was available). |
+| Database | SQLite for local development, MySQL 8 (or MariaDB 10.6+) for production. The full test suite also passes on MariaDB 10.11 (19 December 2026). |
 | Auth | Laravel session authentication, bcrypt password hashing, roles: Super Admin, Admin / Editor, Reader |
 | Storage | `public` disk (`storage/app/public`, served from `/storage`) |
 | Tests | PHPUnit 12: 70 tests, 540 assertions, passing on PHP 8.3 and 8.6 |
@@ -74,6 +74,8 @@ Tests run on an in-memory SQLite database (see `phpunit.xml`), so they never tou
 6. `php artisan config:cache && php artisan route:cache && php artisan view:cache`
 7. Make `storage/` and `bootstrap/cache/` writable by the web server.
 8. Check PHP's `upload_max_filesize`, `post_max_size` and `max_file_uploads`. The chapter uploader adapts to them (see [ADMIN_GUIDE.md](ADMIN_GUIDE.md)), but 8M / 64M / 60 suit chapter uploads well.
+
+**Hosts without SSH or symbolic links (InfinityFree):** use the build script, uploader and one-time web installer in [deploy/infinityfree/](deploy/infinityfree/README.md).
 
 Back up the database before running migrations on an existing site. Never run `migrate:fresh` or `db:wipe` on a database that holds real data.
 

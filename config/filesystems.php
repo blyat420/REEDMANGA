@@ -40,7 +40,10 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            // Normally storage/app/public, reached through the public/storage link (php artisan storage:link).
+            // Hosts that cannot make links (InfinityFree and other FTP-only hosts) set
+            // PUBLIC_STORAGE_ROOT=public/storage so files are written straight into public/.
+            'root' => env('PUBLIC_STORAGE_ROOT') ? base_path(env('PUBLIC_STORAGE_ROOT')) : storage_path('app/public'),
             // Root-relative by default, so images work on any host and port
             // (php artisan serve, XAMPP, production). Set PUBLIC_STORAGE_URL to
             // a full URL only when files are served from another domain or CDN.

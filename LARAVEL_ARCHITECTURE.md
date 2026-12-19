@@ -129,5 +129,5 @@ Custom error pages: `403`, `404`, `419` (session expired), `429`, `500`, `503`. 
 - Bookmarks and reading history are kept per browser and do not sync between devices, even for signed-in users. A database-backed sync would be the next step.
 - There is no email sending, so no "forgot password" email and no email verification. A signed-in user can change their own password. For a staff account, `php artisan reed:create-admin --email=... --role=admin --promote` (or `--role=super_admin`) sets a new password. Pass the account's current role, because `--promote` also applies `--role`. A Reader who forgets their password currently has no self-service reset, and this is the most important feature to add once a mail service is configured.
 - Images are stored as uploaded. Without GD/Imagick there is no automatic resizing or thumbnail generation, so upload images already sized for the web (for example, chapter pages about 800–1200 px wide).
-- Only tested on SQLite. Run the test suite against a MySQL database before going live (set `DB_CONNECTION=mysql` in a `.env.testing`).
+- Tested on SQLite and MariaDB 10.11. On hosts that default to MyISAM, set `DB_ENGINE=InnoDB`. On hosts without symbolic links, set `PUBLIC_STORAGE_ROOT=public/storage` (see deploy/infinityfree/).
 - Premium is a plans page only. There is no payment integration by design.

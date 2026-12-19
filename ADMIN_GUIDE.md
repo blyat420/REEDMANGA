@@ -134,7 +134,7 @@ Change your display name and email, and change your password (you must enter you
 
 | Problem | Cause and fix |
 |---|---|
-| Images don't show on the site | Run `php artisan storage:link` once on the server. |
+| Images don't show on the site | Run `php artisan storage:link` once on the server. On hosts without symbolic links (InfinityFree), set `PUBLIC_STORAGE_ROOT=public/storage` in `.env` instead; the InfinityFree installer does this. |
 | "Session expired" (419) when saving | The page was open too long. Reload and save again. Your typed text may need to be re-entered. |
 | A page upload stops partway | The server's PHP limits are lower than REED's. Raise `upload_max_filesize`, `post_max_size` and `max_file_uploads` in `php.ini`, or upload fewer files at a time. The uploader already adapts to the current limits. |
 | "Too many attempts" at sign-in | Five failed attempts in a minute lock that email for a minute. Wait and try again. |

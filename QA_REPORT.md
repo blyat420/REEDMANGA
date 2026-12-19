@@ -144,10 +144,20 @@ Later the same day, One-Punch Man, Solo Leveling, Chainsaw Man and Attack on Tit
 
 These volume covers are taller (2:3) than the 3:4 cover frame, and the old crop cut off their title logos. `.cover img` is now anchored to the top, and the browse grid and `/manga/chainsaw-man` (at 2× density) were re-checked. Finally, the owner supplied the Boruto: Two Blue Vortex volume 1 cover, which was added the same way (backup `C:\jml\REEDMANGA-db-backup-2026-12-19-before-boruto-cover.sqlite`). All ten titles have covers.
 
+### MySQL and the InfinityFree deploy (19 December 2026)
+
+- **MySQL:** the full suite (70 tests, 540 assertions) passes on MariaDB 10.11 under PHP 8.3 and 8.6. The server was set to default to MyISAM, as InfinityFree's is, and all 21 tables were still created as InnoDB because of `DB_ENGINE=InnoDB`.
+- **Deploy rehearsal:** the build from `deploy/infinityfree/build.php` was served by XAMPP Apache (PHP 8.3) with the same `htdocs` layout as InfinityFree.
+  - The installer reported a wrong database password and a password without numbers, and changed nothing on either attempt.
+  - A real install loaded 10 titles and a Super Admin, wrote `.env` and deleted itself.
+  - Every public page, the API, Japanese search, all 10 covers, admin sign-in and a cover upload into `public/storage` worked, with no failed requests or console errors.
+  - `/.env`, `/vendor/autoload.php`, `/composer.json`, `/artisan`, `/storage/logs/laravel.log` and the used installer answered 404. Dot-files answered 403, and a PHP file and an HTML file planted in `public/storage` answered 403 without running.
+  - `/manga/` redirected to `/manga`, not to a `/public/...` address.
+  - The rehearsal found that the server could hand out `.htaccess` files when its own configuration doesn't forbid them. `public/.htaccess` and the uploads folder now refuse dot-files themselves.
+
 ## 7. What QA could not verify
 
 - **Real chapter artwork:** the project has none. Readers and the uploader were tested only with generated fixture images.
-- **MySQL:** only SQLite was available.
-- **Production hosting:** HTTPS, the real domain and real PHP limits on the host.
+- **Production hosting:** HTTPS, the real domain and real PHP limits on the host. The InfinityFree deploy was rehearsed locally (see below), not yet on the real host.
 - **Email:** the application sends none.
 - **Load:** no performance or load testing was done.

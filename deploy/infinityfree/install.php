@@ -187,7 +187,11 @@ if (is_file($envFile)) {
             }
             $pdo = null;
         } catch (PDOException $e) {
+            // MySQL's own reason (access denied, unknown database, host unreachable) names the user, host
+            // and database but never the password; the password is scrubbed anyway in case a driver echoes it.
+            $reason = $db['pass'] !== '' ? str_replace($db['pass'], '***', $e->getMessage()) : $e->getMessage();
             $errors[] = 'Could not connect to the database. Check the host, database name, user and password in the MySQL Databases page of the control panel.';
+            $errors[] = 'MySQL said: '.$reason;
         }
     }
 

@@ -10,7 +10,7 @@ All browser and HTTP checks ran against a **separate QA database** (`database/qa
 
 | Check | Scope | Result |
 |---|---|---|
-| Automated tests (PHPUnit) | 70 tests, 540 assertions | **All pass** on PHP 8.6 and PHP 8.3 (see LARAVEL_TEST_REPORT.md) |
+| Automated tests (PHPUnit) | 70 tests, 558 assertions | **All pass** on PHP 8.6 and PHP 8.3 (see LARAVEL_TEST_REPORT.md) |
 | HTTP crawl | 30 public, admin, legacy and API URLs, plus every internal link and asset found on them (46 unique) | **No broken links**; every status code as expected |
 | End-to-end flows | 64 scripted steps through the real server: reader, admin and API | **64 / 64 pass** |
 | Visual and interaction checks | Public pages at 1440, 768 and 375 px; admin pages at 1440 and 375 px; key interactions | **No issues** in the final run (overflow, broken images, console errors) |
@@ -154,6 +154,25 @@ These volume covers are taller (2:3) than the 3:4 cover frame, and the old crop 
   - `/.env`, `/vendor/autoload.php`, `/composer.json`, `/artisan`, `/storage/logs/laravel.log` and the used installer answered 404. Dot-files answered 403, and a PHP file and an HTML file planted in `public/storage` answered 403 without running.
   - `/manga/` redirected to `/manga`, not to a `/public/...` address.
   - The rehearsal found that the server could hand out `.htaccess` files when its own configuration doesn't forbid them. `public/.htaccess` and the uploads folder now refuse dot-files themselves.
+
+### Top titles of 2025 (20 December 2026)
+
+At the owner's request the catalog grew from 10 to 20 titles (10 manga, 10 manhwa). It also gained four genres: Historical, Romance, Sports and Thriller. CONTENT_SOURCES.md lists how each title was chosen and where its facts come from.
+
+- **Local database:** backed up to `C:\jml\REEDMANGA-db-backup-2026-12-20-before-top-2025.sqlite`, then `db:seed --class=CatalogSeeder` added the ten titles. The original ten rows were not changed.
+- **Tests:** 70 tests, 558 assertions pass. They now check:
+  - 20 published titles with covers
+  - One Piece and Mirae's Antique Shop credits
+  - a search by Korean title
+  - the Sports genre page
+- **Local browser check** (desktop and mobile): `/manga`, `/manga/the-swordmasters-son`, `/manga/solo-leveling-ragnarok` and `/genres/sports` returned 200, with no broken images, no horizontal overflow and no console errors. The square Swordmaster's Son cover is cropped to the frame, and the face stays visible.
+- **Live site:**
+  - The new data and images were uploaded, and `deploy/infinityfree/add-catalog-titles.php` ran once under a random name. It reported 10 titles and 4 genres added, then deleted itself, and a second request got 404. A rehearsal on a copy had added 10 titles on the first run and 0 on the second, and left the original rows unchanged.
+  - On https://reedbyjamalism.freedev.app, these all returned 200 with no broken images, failed requests or console errors:
+    - both pages of `/manga` (20 titles)
+    - all ten new title pages
+    - the four new genre pages
+  - The API reported 20 titles, the search for 검술명가 found The Swordmaster's Son, and the admin activity log shows the ten additions.
 
 ## 7. What QA could not verify
 

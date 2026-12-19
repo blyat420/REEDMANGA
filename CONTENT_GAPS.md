@@ -36,10 +36,12 @@ Each item has a check box so it can be tracked.
 - [ ] **Nano Machine (optional).** Listed as "Ongoing", following the Indonesian WEBTOON page (episode 324, December 2026), because the English page still stops at episode 5 (June 2022). The year 2020 comes from the Webtoon Guide database, a secondary source. If you follow a particular edition, set the status in **Admin → Manga**. Otherwise nothing is needed.
 - [ ] **Re-check statuses before launch.** Status and latest-episode facts were checked on 19 December 2026 and will go out of date: Omniscient Reader's Viewpoint (season 2 resumed 24 Nov 2026), The World After the Fall (on hiatus), One-Punch Man (irregular), Boruto: Two Blue Vortex (ongoing), Lookism and Nano Machine (ongoing).
 - [ ] **Chainsaw Man ending.** Recorded as completed (chapter 232, 24 March 2026) based on Anime News Network quoting VIZ. VIZ's own page hadn't been updated when checked.
+- [ ] **The Swordmaster's Son: art credit.** The artist field is empty because the sources disagree. MyAnimeList says Lee Jewon, Tapas lists AZI, and Piccoma lists "Azi COBY Mr. BIG" without roles. Fill it in **Admin → Manga** once the KakaoPage or Tapas credits page confirms it. Status and start date also come from MyAnimeList.
+- [ ] **Solo Leveling: Ragnarok: writer credit.** Recorded as Daul (Tapas), with art by JIN (REDICE STUDIO). Anime News Network's 2024 article names Chugong as the writer. Status and genres come from MyAnimeList. Its art team changes between seasons, so re-check the credit when season 3 starts.
 
 ## 4. Text and settings
 
-- [ ] **Synopses.** All ten titles have a short original synopsis. Rewrite them in your own voice if you like, in **Admin → Manga**.
+- [ ] **Synopses.** All twenty titles have a short original synopsis. Rewrite them in your own voice if you like, in **Admin → Manga**.
 - [ ] **Terms and privacy.** Written to match how the application works, dated 19 December 2026. They are not legal advice; have them reviewed before a public launch, especially if you start collecting payments or emails.
 - [ ] **Contact details and footer note** are taken from the site settings. Check them in **Admin → Site settings**.
 - [ ] **Premium.** The page lists planned features with "price not set" and disabled buttons. Prices and a payment provider are your decision, and nothing has been invented. If Premium isn't planned, turn off the promotion band in **Admin → Homepage content** and remove the Premium links.

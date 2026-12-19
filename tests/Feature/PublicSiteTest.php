@@ -24,13 +24,17 @@ class PublicSiteTest extends TestCase
         $this->get('/manga/omniscient-readers-viewpoint')->assertOk()->assertSee("Omniscient Reader's Viewpoint");
         $this->get('/manga/attack-on-titan')->assertOk()->assertSee('Hajime Isayama')->assertSee('Completed');
         $this->get('/manga?q='.urlencode('進撃の巨人'))->assertSee('Attack on Titan');
-        // Every seeded title is public now that the owner identified the last prototype entry.
-        $this->assertSame(10, \App\Models\Manga::published()->count());
+        // Every seeded title is public: the 10 from the prototype plus the 10 top titles of 2025 added on 20 Dec 2026.
+        $this->assertSame(20, \App\Models\Manga::published()->count());
+        $this->get('/manga/one-piece')->assertOk()->assertSee('Eiichiro Oda');
+        $this->get('/manga/miraes-antique-shop')->assertOk()->assertSee('Gu Ah-jin');
+        $this->get('/manga?q='.urlencode('검술명가 막내아들'))->assertSee("The Swordmaster&#039;s Son", false);
+        $this->get('/genres/sports')->assertOk()->assertSee('Blue Lock')->assertSee('Blue Box');
         $this->get('/manga/shokunin-unverified')->assertNotFound();
 
         // The seeder copies a cover for every title onto the public disk.
         $withCover = Manga::whereNotNull('cover_image')->pluck('cover_image', 'slug');
-        $this->assertCount(10, $withCover);
+        $this->assertCount(20, $withCover);
         $this->assertStringEndsWith('.png', $withCover['one-punch-man']); // the file keeps its real extension
         foreach ($withCover as $path) {
             \Illuminate\Support\Facades\Storage::disk('public')->assertExists($path);

@@ -163,7 +163,7 @@ Only the keys listed in `config/reed.php` → `settings.defaults` can be stored,
 `php artisan db:seed` runs three seeders. Each only adds what is missing:
 
 - **SettingsSeeder:** default site settings and contact details.
-- **CatalogSeeder:** 10 genres and 10 manga from `database/seeders/data/catalog.php`, with sources in CONTENT_SOURCES.md. Copies the 3 banners and 10 covers in `database/seeders/assets/manga/` onto the `public` disk and adds the homepage selections. It creates **no chapters**, because the project has no licensed chapter artwork.
+- **CatalogSeeder:** 14 genres and 20 manga (10 manga, 10 manhwa) from `database/seeders/data/catalog.php`, with sources in CONTENT_SOURCES.md. Copies the 4 banners and 20 covers in `database/seeders/assets/manga/` onto the `public` disk and adds the homepage selections. It creates **no chapters**, because the project has no licensed chapter artwork.
 - **AdminSeeder:** creates a Super Admin only if `REED_ADMIN_EMAIL` and `REED_ADMIN_PASSWORD` are set in the environment. Otherwise it does nothing.
 
 ## Changing the schema safely

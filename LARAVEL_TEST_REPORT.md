@@ -1,7 +1,7 @@
 # REED Laravel test report
 
 **Date:** 19 December 2026
-**Result:** 70 tests, 540 assertions, **all passing** on both PHP versions below, on SQLite and on MariaDB.
+**Result:** 70 tests, 558 assertions, **all passing** on both PHP versions below (re-run on 20 December 2026 after the catalog grew to 20 titles; the MariaDB run was on 19 December with 540 assertions).
 
 | Runtime | Command | Result | Time |
 |---|---|---|---|
@@ -26,7 +26,7 @@ php vendor/bin/phpunit --testdox         # readable list of every test
 ## What is covered
 
 ### Public site (`tests/Feature/PublicSiteTest.php`, 12 tests)
-- Every public page returns 200 with the real seeded catalog. All 10 seeded titles are public, including Attack on Titan, which can be found by its Japanese title. All ten seeded covers exist on the (fake) public disk and appear on their pages, and a PNG cover keeps its `.png` name.
+- Every public page returns 200 with the real seeded catalog. All 20 seeded titles are public, including Attack on Titan, which can be found by its Japanese title, and The Swordmaster's Son, found by its Korean title. The new Sports genre lists Blue Lock and Blue Box. All twenty seeded covers exist on the (fake) public disk and appear on their pages, and a PNG cover keeps its `.png` name.
 - Seeded pages contain no Lorem Ipsum, "Author1", fake "2 hours ago" timestamps, the old demo password or a fake checkout message.
 - Draft, scheduled (future `published_at`) and trashed manga answer 404 and are missing from listings.
 - Search matches alternative titles, and the genre and status filters work. Invalid filter values fall back to defaults instead of erroring.

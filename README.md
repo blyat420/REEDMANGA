@@ -17,7 +17,7 @@ The original prototype is kept unchanged in `legacy/static-prototype/`. Old URLs
 | Database | SQLite for local development, MySQL 8 (or MariaDB 10.6+) for production. The full test suite also passes on MariaDB 10.11 (19 December 2026). |
 | Auth | Laravel session authentication, bcrypt password hashing, roles: Super Admin, Admin / Editor, Reader |
 | Storage | `public` disk (`storage/app/public`, served from `/storage`) |
-| Tests | PHPUnit 12: 70 tests, 540 assertions, passing on PHP 8.3 and 8.6 |
+| Tests | PHPUnit 12: 70 tests, 558 assertions, passing on PHP 8.3 and 8.6 |
 
 Required PHP extensions: `pdo_sqlite` (or `pdo_mysql`), `mbstring`, `fileinfo`, `openssl`. GD/Imagick are **not** required. Uploads are checked with `fileinfo` and `getimagesize()`, which work without them.
 
